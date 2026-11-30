@@ -41,9 +41,9 @@ def get_song_files() -> set[str]:
 def get_files_missing_from_db(dir: StrPath) -> list[str]:
     song_files = get_song_files()
     files = (f for f in glob.iglob(os.path.join(dir, "**", "*"), recursive=True) if os.path.isfile(f))
-    # paths by lower(), not casefold(), since Windows matches a path's case letter for letter, and casefold() would also
-    # match "ß" with "ss"
-    return [f for f in files if os.path.splitext(f)[1].casefold() in AUDIO_EXTENSIONS and f.lower() not in song_files]
+    # lower(), not casefold(), since Windows matches a path's case letter for letter, and casefold() would also match
+    # "ß" with "ss"
+    return [f for f in files if os.path.splitext(f)[1].lower() in AUDIO_EXTENSIONS and f.lower() not in song_files]
 
 
 def get_file_path_hash(filepath: StrPath, disk_serial: str) -> str:
