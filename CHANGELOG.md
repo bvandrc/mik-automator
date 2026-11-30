@@ -2,6 +2,10 @@
 
 Format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+- `mik_db.get_song_files` returns the paths casefolded rather than lowercased, and `get_files_missing_from_db` compares paths that way.
+
 ## [1.2.0] - 2026-11-25
 
 - All functions that take a path now take a `Path` as well as `str`.
@@ -44,6 +48,7 @@ Format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `run` opens Mixed In Key, adds a folder under the user dir through its Add Files dialog, waits for the analysis to finish, and closes it.
 
+[Unreleased]: https://github.com/bvandrc/mik-automator/compare/v1.2.0...HEAD
 [1.2.0]: https://github.com/bvandrc/mik-automator/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/bvandrc/mik-automator/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/bvandrc/mik-automator/compare/v1.0.1...v1.1.0

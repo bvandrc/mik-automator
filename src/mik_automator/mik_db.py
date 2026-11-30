@@ -33,21 +33,24 @@ def connect():
 
 
 def get_song_files() -> set[str]:
-    """Returns every song's path, lowercased. Opens read-only, so it's safe while Mixed In Key is running."""
+    """Returns every song's path, casefolded. Opens read-only, so it's safe while Mixed In Key is running."""
     with closing(sqlite3.connect(f"{Path(db_file).as_uri()}?mode=ro", uri=True)) as connection:
-        return {row[0].lower() for row in connection.execute("SELECT File FROM Song")}
+        return {row[0].casefold() for row in connection.execute("SELECT File FROM Song")}
 
 
 def get_files_missing_from_db(dir: StrPath) -> list[str]:
     song_files = get_song_files()
     files = (f for f in glob.iglob(os.path.join(dir, "**", "*"), recursive=True) if os.path.isfile(f))
-    return [f for f in files if os.path.splitext(f)[1].lower() in AUDIO_EXTENSIONS and f.lower() not in song_files]
+    return [
+        f for f in files if os.path.splitext(f)[1].casefold() in AUDIO_EXTENSIONS and f.casefold() not in song_files
+    ]
 
 
 def get_file_path_hash(filepath: StrPath, disk_serial: str) -> str:
     """Same as Mixed In Key's: paths are tied to the disk, so they still match if the drive letter changes."""
     filepath = os.fspath(filepath)
     id_string = f"{disk_serial}:{filepath.split(':', 1)[1]}" if disk_serial.strip() else filepath
+    # lower(), not casefold(), since the hash has to match the one Mixed In Key makes
     return hashlib.md5(id_string.lower().encode("utf-8"), usedforsecurity=False).hexdigest().upper()
 
 
