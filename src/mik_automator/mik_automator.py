@@ -9,6 +9,7 @@ import time
 from _ctypes import COMError
 from collections.abc import Callable
 from pathlib import Path
+from typing import Final
 
 import win32con
 import win32gui
@@ -21,7 +22,7 @@ from pywinauto.timings import TimeoutError as WaitTimeoutError, wait_until, wait
 from mik_automator import mik_db
 from mik_automator._types import StrPath
 
-MIK_TITLE_RE = "Mixed In Key.*"
+MIK_TITLE_RE: Final = "Mixed In Key.*"
 
 _logger = logging.getLogger(__name__)
 
