@@ -5,7 +5,7 @@ import sqlite3
 from collections.abc import Collection
 from contextlib import closing, contextmanager
 from pathlib import Path
-from typing import TypedDict
+from typing import Final, TypedDict
 
 from mik_automator._types import StrPath
 
@@ -13,7 +13,7 @@ appdata_dir = os.getenv("LOCALAPPDATA")
 assert appdata_dir, "local appdata"
 db_file = os.path.join(appdata_dir, "Mixed In Key", "Mixed In Key", "11.0", "MIKStore.db")
 
-AUDIO_EXTENSIONS = (".mp3", ".wav", ".flac", ".aif", ".aiff", ".m4a")
+AUDIO_EXTENSIONS: Final = (".mp3", ".wav", ".flac", ".aif", ".aiff", ".m4a")
 
 
 class ArtistTitle(TypedDict):
