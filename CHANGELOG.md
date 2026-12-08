@@ -1,7 +1,5 @@
 # Changelog
 
-Format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-
 ## [1.2.0] - 2026-11-25
 
 - All functions that take a path now take a `Path` as well as `str`.
@@ -25,19 +23,16 @@ Format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [1.0.0] - 2026-11-06
 
-### Breaking
-
-- Only supports Mixed In Key 11: `run` watches its database to know when the analysis is done.
-
-### Features
-
+- **[BREAKING]** Only supports Mixed In Key 11: `run` watches its database to know when the analysis is done.
+  - **Upgrading:** Update Mixed In Key to version 11, or stay on 0.3.0 for an older Mixed In Key.
 - Add `mik_db`, which reads and edits Mixed In Key 11's database: `rename_file` points a song at its renamed file so it keeps its analysis, and `remove_files` / `remove_missing_files` remove songs.
 - `run` waits for the database to go quiet before closing Mixed In Key, and only counts it as closed once its window is gone.
 
 ## [0.3.0] - 2026-11-06
 
 - `run` adds the folder without clicking screen coordinates or expanding the folder tree, so it works for any folder, not only ones under the user dir, at any screen resolution.
-- Remove `scale_coords`, `split_dir`, and `get_screen_resolution`, and make `get_mik_window` private.
+- **[BREAKING]** Remove `scale_coords`, `split_dir`, and `get_screen_resolution`, and make `get_mik_window` private.
+  - **Upgrading:** `run` no longer needs them. If your own code calls them, copy them from 0.2.0's `mik_automator.py`.
 - Depends on pywin32 directly.
 
 ## [0.2.0] - 2025-05-06
