@@ -72,10 +72,10 @@ def _is_mik_open():
     return len(find_windows(title_re=MIK_TITLE_RE)) > 0
 
 
-def _select_folder(dialog: BaseWrapper, folder: str):
+def _select_folder(dialog: BaseWrapper, dir: str):
     """Selects a folder in a Browse For Folder dialog, which has no box to type a path in."""
     # the message's path is read by the dialog's process, so it has to be written into that process's memory
-    path = ctypes.create_unicode_buffer(folder)
+    path = ctypes.create_unicode_buffer(dir)
     memory = RemoteMemoryBlock(dialog, ctypes.sizeof(path))
     try:
         memory.Write(path)
@@ -85,7 +85,7 @@ def _select_folder(dialog: BaseWrapper, folder: str):
         memory.CleanUp()
 
 
-def _add_folder(window: WindowSpecification, folder: StrPath):
+def _add_folder(window: WindowSpecification, dir: StrPath):
     # Add Files button has no identifier, so open its dialog with the keyboard shortcut.
     window.set_focus()
     window.type_keys("^o")
@@ -97,7 +97,7 @@ def _add_folder(window: WindowSpecification, folder: StrPath):
     folder_browser_popup = window.child_window(best_match="Browse For Folder")
     folder_browser_popup.wait("visible", timeout=20)
     dialog = folder_browser_popup.wrapper_object()
-    _select_folder(dialog, os.path.abspath(folder))
+    _select_folder(dialog, os.path.abspath(dir))
     time.sleep(1)
 
     # OK after selected folder.
@@ -137,7 +137,7 @@ def _wait_for_db_to_go_quiet(quiet_seconds: int):
             last_change_time = time.time()
 
 
-def run(dir: StrPath):  # noqa: A002  # public: renaming it would break keyword callers
+def run(dir: StrPath):
     window, app = _get_mik_window(create_new_if_not_open=True)
     # window.print_control_identifiers()  # noqa: ERA001  # lists the controls, to turn back on when one moves
 
@@ -174,6 +174,6 @@ def run(dir: StrPath):  # noqa: A002  # public: renaming it would break keyword 
 
 
 if __name__ == "__main__":
-    folder = os.path.join(Path.home(), "Music\\DJ Tracks")
-    print("adding dir: ", folder)  # noqa: T201  # says which folder it's adding
-    run(folder)
+    dir = os.path.join(Path.home(), "Music\\DJ Tracks")
+    print("adding dir: ", dir)  # noqa: T201  # says which folder it's adding
+    run(dir)

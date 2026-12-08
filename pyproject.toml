@@ -55,6 +55,7 @@ ignore = [
     "COM",  # trailing commas: the formatter adds them, and COM812 conflicts with it
     # single rules, in families that are otherwise on
     "ISC001",  # implicitly concatenated strings on one line: conflicts with the formatter
+    "A001", "A002",  # variables and parameters named like builtins: `dir` names a folder throughout, and the dir() builtin isn't used
     "S101",  # assert: the code asserts its own assumptions, like that %LOCALAPPDATA% is set
     "TRY003",  # long exception messages: the messages say what went wrong
     "E501",  # line length: the formatter wraps code, and what's left is long strings
