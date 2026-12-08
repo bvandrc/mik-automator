@@ -38,7 +38,7 @@ def get_song_files() -> set[str]:
         return {row[0].lower() for row in connection.execute("SELECT File FROM Song")}
 
 
-def get_files_missing_from_db(dir: StrPath) -> list[str]:
+def get_files_missing_from_db(dir: StrPath) -> list[str]:  # noqa: A002  # public: renaming it would break keyword callers
     song_files = get_song_files()
     files = (f for f in glob.iglob(os.path.join(dir, "**", "*"), recursive=True) if os.path.isfile(f))
     # lower(), not casefold(), since Windows matches a path's case letter for letter, and casefold() would also match
@@ -104,5 +104,5 @@ def remove_missing_files() -> list[str]:
 if __name__ == "__main__":
     removed = remove_missing_files()
     for filepath in removed:
-        print(filepath)
-    print(f"Removed {len(removed)} missing files")
+        print(filepath)  # noqa: T201  # lists what it removed
+    print(f"Removed {len(removed)} missing files")  # noqa: T201  # says how many it removed

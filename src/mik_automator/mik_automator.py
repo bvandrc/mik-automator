@@ -40,8 +40,9 @@ def _get_exe_file():
     return os.path.join(root_dir, exe_files[0])
 
 
-# Create window (or connect to existing)
 def _get_mik_window(*, create_new_if_not_open: bool):
+    """Connects to Mixed In Key's window, or opens Mixed In Key first if create_new_if_not_open. Returns the window and
+    its app."""
     app = Application(backend="uia")
 
     attempts = 3
@@ -71,10 +72,10 @@ def _is_mik_open():
     return len(find_windows(title_re=MIK_TITLE_RE)) > 0
 
 
-def _select_folder(dialog: BaseWrapper, dir: str):
-    """Selects a folder in a Browse For Folder dialog, which has no box to type a path in. The message's path is read
-    by the dialog's process, so it has to be written into that process's memory."""
-    path = ctypes.create_unicode_buffer(dir)
+def _select_folder(dialog: BaseWrapper, folder: str):
+    """Selects a folder in a Browse For Folder dialog, which has no box to type a path in."""
+    # the message's path is read by the dialog's process, so it has to be written into that process's memory
+    path = ctypes.create_unicode_buffer(folder)
     memory = RemoteMemoryBlock(dialog, ctypes.sizeof(path))
     try:
         memory.Write(path)
@@ -84,7 +85,7 @@ def _select_folder(dialog: BaseWrapper, dir: str):
         memory.CleanUp()
 
 
-def _add_folder(window: WindowSpecification, dir: StrPath):
+def _add_folder(window: WindowSpecification, folder: StrPath):
     # Add Files button has no identifier, so open its dialog with the keyboard shortcut.
     window.set_focus()
     window.type_keys("^o")
@@ -96,7 +97,7 @@ def _add_folder(window: WindowSpecification, dir: StrPath):
     folder_browser_popup = window.child_window(best_match="Browse For Folder")
     folder_browser_popup.wait("visible", timeout=20)
     dialog = folder_browser_popup.wrapper_object()
-    _select_folder(dialog, os.path.abspath(dir))
+    _select_folder(dialog, os.path.abspath(folder))
     time.sleep(1)
 
     # OK after selected folder.
@@ -123,7 +124,9 @@ def _get_db_state():
 
 
 def _wait_for_db_to_go_quiet(quiet_seconds: int):
-    """Waits until the database stops changing. It's written to as each track finishes, so changes mean it's analyzing."""
+    """Waits until the database stops changing for quiet_seconds.
+
+    It's written to as each track finishes, so changes mean it's still analyzing."""
     state = _get_db_state()
     last_change_time = time.time()
     while time.time() - last_change_time < quiet_seconds:
@@ -134,7 +137,7 @@ def _wait_for_db_to_go_quiet(quiet_seconds: int):
             last_change_time = time.time()
 
 
-def run(dir: StrPath):
+def run(dir: StrPath):  # noqa: A002  # public: renaming it would break keyword callers
     window, app = _get_mik_window(create_new_if_not_open=True)
     # window.print_control_identifiers()  # noqa: ERA001  # lists the controls, to turn back on when one moves
 
@@ -171,6 +174,6 @@ def run(dir: StrPath):
 
 
 if __name__ == "__main__":
-    dir = os.path.join(Path.home(), "Music\\DJ Tracks")
-    print("adding dir: ", dir)
-    run(dir)
+    folder = os.path.join(Path.home(), "Music\\DJ Tracks")
+    print("adding dir: ", folder)  # noqa: T201  # says which folder it's adding
+    run(folder)
