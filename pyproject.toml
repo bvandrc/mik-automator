@@ -23,7 +23,7 @@ classifiers = [
     "Topic :: Multimedia :: Sound/Audio :: Analysis",
 ]
 # Windows only: pywinauto drives the app through UI Automation, and pywin32 sends it window messages
-dependencies = ["pywinauto", "pywin32", "comtypes"]
+dependencies = ["pywinauto", "pywin32"]
 
 [project.optional-dependencies]
 # Ruff up to its next minor version, since a minor release can add stable rules and change its formatting
@@ -53,13 +53,12 @@ ignore = [
     "EM",  # exception messages assigned to a variable before raising
     "CPY",  # copyright notices
     "COM",  # trailing commas: the formatter adds them, and COM812 conflicts with it
-    "ISC001",  # implicitly concatenated strings on one line: conflicts with the formatter
-    "A",  # names that shadow builtins: `dir` is a parameter of the public run(dir), so renaming it would break callers
     # single rules, in families that are otherwise on
+    "ISC001",  # implicitly concatenated strings on one line: conflicts with the formatter
+    "A001", "A002",  # variables and parameters named like builtins: `dir` names a folder throughout, and the dir() builtin isn't used
     "S101",  # assert: the code asserts its own assumptions, like that %LOCALAPPDATA% is set
     "TRY003",  # long exception messages: the messages say what went wrong
     "E501",  # line length: the formatter wraps code, and what's left is long strings
-    "T201",  # print: each module's __main__ block prints what it did
 ]
 
 # Groups the imports into the standard library, third-party packages, and this repo's modules, each sorted.

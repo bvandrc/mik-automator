@@ -104,5 +104,5 @@ def remove_missing_files() -> list[str]:
 if __name__ == "__main__":
     removed = remove_missing_files()
     for filepath in removed:
-        print(filepath)
-    print(f"Removed {len(removed)} missing files")
+        print(filepath)  # noqa: T201  # lists what it removed
+    print(f"Removed {len(removed)} missing files")  # noqa: T201  # says how many it removed

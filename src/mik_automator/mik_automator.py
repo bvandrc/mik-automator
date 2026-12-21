@@ -40,8 +40,9 @@ def _get_exe_file():
     return os.path.join(root_dir, exe_files[0])
 
 
-# Create window (or connect to existing)
 def _get_mik_window(*, create_new_if_not_open: bool):
+    """Connects to Mixed In Key's window, or opens Mixed In Key first if create_new_if_not_open. Returns the window and
+    its app."""
     app = Application(backend="uia")
 
     attempts = 3
@@ -72,8 +73,8 @@ def _is_mik_open():
 
 
 def _select_folder(dialog: BaseWrapper, dir: str):
-    """Selects a folder in a Browse For Folder dialog, which has no box to type a path in. The message's path is read
-    by the dialog's process, so it has to be written into that process's memory."""
+    """Selects a folder in a Browse For Folder dialog, which has no box to type a path in."""
+    # the message's path is read by the dialog's process, so it has to be written into that process's memory
     path = ctypes.create_unicode_buffer(dir)
     memory = RemoteMemoryBlock(dialog, ctypes.sizeof(path))
     try:
@@ -123,7 +124,9 @@ def _get_db_state():
 
 
 def _wait_for_db_to_go_quiet(quiet_seconds: int):
-    """Waits until the database stops changing. It's written to as each track finishes, so changes mean it's analyzing."""
+    """Waits until the database stops changing for quiet_seconds.
+
+    It's written to as each track finishes, so changes mean it's still analyzing."""
     state = _get_db_state()
     last_change_time = time.time()
     while time.time() - last_change_time < quiet_seconds:
@@ -172,5 +175,5 @@ def run(dir: StrPath):
 
 if __name__ == "__main__":
     dir = os.path.join(Path.home(), "Music\\DJ Tracks")
-    print("adding dir: ", dir)
+    print("adding dir: ", dir)  # noqa: T201  # says which folder it's adding
     run(dir)
