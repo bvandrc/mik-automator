@@ -1,10 +1,6 @@
 {
   "python.terminal.activateEnvironment": true,
   "python.venvPath": ".venv",
-  "python.analysis.diagnosticSeverityOverrides": {
-    "reportPrivateImportUsage": "none"
-  },
-  "python.analysis.typeCheckingMode": "basic",
   "ruff.importStrategy": "fromEnvironment",
   "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff",

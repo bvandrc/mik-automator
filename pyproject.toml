@@ -22,8 +22,9 @@ classifiers = [
     "Programming Language :: Python :: 3 :: Only",
     "Topic :: Multimedia :: Sound/Audio :: Analysis",
 ]
-# Windows only: pywinauto drives the app through UI Automation, and pywin32 sends it window messages
-dependencies = ["pywinauto", "pywin32"]
+# Windows only: pywinauto drives the app through UI Automation, and pywin32 sends it window messages. pywin32's marker
+# lets the dev tools install on Linux, where the Sync Conventions workflow runs them.
+dependencies = ["pywinauto", "pywin32; sys_platform == 'win32'"]
 
 [project.optional-dependencies]
 # Ruff up to its next minor version, since a minor release can add stable rules and change its formatting
@@ -50,8 +51,8 @@ ignore = [
     "ANN",  # type annotations everywhere: pyright checks the types
     "D",  # docstring style: the docstrings follow conventions/all.md
     "PTH",  # pathlib: the code works on paths with os.path and glob, which take str and Path alike
-    "EM",  # exception messages assigned to a variable before raising
-    "CPY",  # copyright notices
+    "EM",  # exception messages assigned to a variable first: a raise reads better with its message in it
+    "CPY",  # copyright notices in every file: LICENSE covers the whole repo
     "COM",  # trailing commas: the formatter adds them, and COM812 conflicts with it
     # single rules, in families that are otherwise on
     "ISC001",  # implicitly concatenated strings on one line: conflicts with the formatter
@@ -67,6 +68,8 @@ known-first-party = ["mik_automator"]
 combine-as-imports = true
 
 [tool.pyright]
+# The package only runs on Windows, so check it as Windows code wherever pyright runs
+pythonPlatform = "Windows"
 # Pyright doesn't read .gitignore, so a stale build/ left behind by `pip install .`
 # gets type-checked as a second copy of the source. Setting exclude replaces
 # Pyright's defaults, hence __pycache__ and dotted dirs are restated here.

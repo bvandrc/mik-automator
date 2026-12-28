@@ -33,7 +33,9 @@ def connect():
 
 
 def get_song_files() -> set[str]:
-    """Returns every song's path, lowercased. Opens read-only, so it's safe while Mixed In Key is running."""
+    """Returns every song's path, lowercased.
+
+    Opens read-only, so it's safe while Mixed In Key is running."""
     with closing(sqlite3.connect(f"{Path(db_file).as_uri()}?mode=ro", uri=True)) as connection:
         return {row[0].lower() for row in connection.execute("SELECT File FROM Song")}
 
@@ -47,7 +49,9 @@ def get_files_missing_from_db(dir: StrPath) -> list[str]:
 
 
 def get_file_path_hash(filepath: StrPath, disk_serial: str) -> str:
-    """Same as Mixed In Key's: paths are tied to the disk, so they still match if the drive letter changes."""
+    """Returns the same hash of a path that Mixed In Key makes.
+
+    Paths are tied to the disk, so they still match if the drive letter changes."""
     filepath = os.fspath(filepath)
     id_string = f"{disk_serial}:{filepath.split(':', 1)[1]}" if disk_serial.strip() else filepath
     # lower(), not casefold(), since the hash has to match the one Mixed In Key makes
@@ -92,7 +96,9 @@ def remove_files(filepaths: Collection[StrPath]):
 
 
 def remove_missing_files() -> list[str]:
-    """Removes songs whose file no longer exists. Skips files on drives that aren't connected. Returns the removed paths."""
+    """Removes songs whose file no longer exists. Returns the removed paths.
+
+    Skips files on drives that aren't connected."""
     with connect() as connection:
         filepaths = [row[0] for row in connection.execute("SELECT File FROM Song")]
 
