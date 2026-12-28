@@ -14,7 +14,7 @@ The repo's conventions live in `conventions/` and are imported here in full — 
 
 ## Commands
 
-Requires Python 3.11+. The package only runs on Windows: it drives Mixed In Key's window, and pywin32 only installs there.
+Requires Python 3.11+. The package only runs on Windows, since it drives Mixed In Key's window, but the checks below also run on Linux: pyright is set to check for Windows, and pywin32 is skipped, so pyright warns that it can't find its source.
 
 Set up the `.venv`:
 

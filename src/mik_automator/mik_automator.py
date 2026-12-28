@@ -141,7 +141,7 @@ def run(dir: StrPath):
     window, app = _get_mik_window(create_new_if_not_open=True)
     # window.print_control_identifiers()  # noqa: ERA001  # lists the controls, to turn back on when one moves
 
-    # Maximize window to make coordinate clicking consistent. Fails if it's already maximized.
+    # Maximize window, so its layout is the same on every run. Fails if it's already maximized.
     with contextlib.suppress(Exception):
         maximize_btn = window.child_window(auto_id="MaximizeButton")
         maximize_btn.click()

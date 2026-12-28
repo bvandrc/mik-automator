@@ -14,6 +14,7 @@
 ## [1.1.0] - 2026-11-07
 
 - Published to PyPI as `mik-automator`: install with `pip install mik-automator`. It was `mixed-in-key-automator`, installed from GitHub; uninstall that first, since both install the `mik_automator` package. Imports don't change.
+- Versions before this one are renumbered one major version down: 2.0.1 is now 1.0.1, and so on.
 - Licensed under MIT.
 
 ## [1.0.1] - 2026-11-06
